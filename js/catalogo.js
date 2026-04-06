@@ -11,7 +11,8 @@ const PRODUCTOS_DEMO = [
         descripcion: 'Doble carne aplastada, cheddar x4, panceta crocante, cebolla caramelizada y salsa especial de la casa. 200g de pura potencia.',
         url_foto: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=600&q=80',
         precio: 9500,
-        disponible: true
+        disponible: true,
+        badge: '🔥 Más pedido'
     },
     {
         id: '2',
@@ -20,7 +21,9 @@ const PRODUCTOS_DEMO = [
         descripcion: 'Base de tomate artesanal, mozzarella fresca, albahaca, aceite de oliva extra virgen y tomates cherry. Masa madre 48hs.',
         url_foto: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=600&q=80',
         precio: 12000,
-        disponible: true
+        disponible: true,
+        badge: '⭐ Favorito',
+        badgeColor: 'badge-green'
     },
     {
         id: '3',
@@ -29,7 +32,9 @@ const PRODUCTOS_DEMO = [
         descripcion: 'Papas fritas crocantes bañadas en salsa cheddar caliente, bacon dorado y cebollín fresco. El combo perfecto.',
         url_foto: 'https://images.unsplash.com/photo-1518013431117-eb1465fa5752?auto=format&fit=crop&w=600&q=80',
         precio: 4500,
-        disponible: true
+        disponible: true,
+        badge: '💥 Combo ideal',
+        badgeColor: 'badge-blue'
     },
     {
         id: '4',
@@ -68,12 +73,14 @@ function renderizarProductos(lista) {
         return;
     }
 
-    lista.forEach(p => {
+    lista.forEach((p, index) => {
         const fallbackUrl = `https://placehold.co/600x400/1E1E1E/FF4500?text=${encodeURIComponent(p.nombre)}`;
         const card = document.createElement('div');
         card.className = 'card';
+        card.style.animationDelay = `${index * 70}ms`;
         card.innerHTML = `
             <div class="card-img-wrap">
+                ${p.badge ? `<span class="card-badge ${p.badgeColor || ''}">${p.badge}</span>` : ''}
                 <img
                     src="${p.url_foto}"
                     alt="${p.nombre}"
@@ -86,7 +93,7 @@ function renderizarProductos(lista) {
                 <span class="card-cat">${p.categoria}</span>
                 <h3 class="card-title">${p.nombre}</h3>
                 <p class="card-desc">${p.descripcion}</p>
-                <div class="card-footer">
+                <div class="card-footer" id="cf-${p.id}">
                     <span class="price">${formatPrecio(p.precio)}</span>
                     <button class="btn-add" onclick="agregarAlCarrito('${p.id}')">+ Agregar</button>
                 </div>
@@ -104,11 +111,12 @@ function generarFiltros(lista) {
 
     scroll.innerHTML = '<button class="btn-filter active" data-cat="todos">Todos</button>';
 
+    const catEmojis = { 'Burgers': '🍔', 'Pizzas': '🍕', 'Acompañamientos': '🍟', 'Bebidas': '🍺' };
     categorias.forEach(cat => {
         const btn = document.createElement('button');
         btn.className = 'btn-filter';
         btn.dataset.cat = cat;
-        btn.textContent = cat;
+        btn.textContent = (catEmojis[cat] ? catEmojis[cat] + ' ' : '') + cat;
         scroll.appendChild(btn);
     });
 
@@ -196,6 +204,9 @@ function actualizarCarritoUI() {
     // Actualizar total en el drawer
     totalEl.textContent = formatPrecio(total);
 
+    // Sincronizar steppers de cantidad en las tarjetas del grid
+    actualizarBotonesTarjetas();
+
     // Actualizar botón flotante
     if (itemsCount === 0) {
         cartBtn.classList.add('cart-empty');
@@ -205,6 +216,35 @@ function actualizarCarritoUI() {
         const label = itemsCount === 1 ? '1 ítem' : `${itemsCount} ítems`;
         floatText.textContent = `${label}  ·  ${formatPrecio(total)}`;
     }
+}
+
+// Transforma el botón "Agregar" en stepper +/- cuando el producto ya está en el carrito
+function actualizarBotonesTarjetas() {
+    PRODUCTOS_DEMO.forEach(p => {
+        const cf = document.getElementById('cf-' + p.id);
+        if (!cf) return;
+        const qty = carrito[p.id] || 0;
+        const tieneCtrl = !!cf.querySelector('.card-qty-ctrl');
+
+        if (qty === 0 && tieneCtrl) {
+            cf.innerHTML = `
+                <span class="price">${formatPrecio(p.precio)}</span>
+                <button class="btn-add" onclick="agregarAlCarrito('${p.id}')">+ Agregar</button>
+            `;
+        } else if (qty > 0 && !tieneCtrl) {
+            cf.innerHTML = `
+                <span class="price">${formatPrecio(p.precio)}</span>
+                <div class="card-qty-ctrl">
+                    <button class="card-qty-btn" onclick="cambiarCantidad('${p.id}', -1)">−</button>
+                    <span class="card-qty-num">${qty}</span>
+                    <button class="card-qty-btn" onclick="cambiarCantidad('${p.id}', 1)">+</button>
+                </div>
+            `;
+        } else if (qty > 0 && tieneCtrl) {
+            const numEl = cf.querySelector('.card-qty-num');
+            if (numEl) numEl.textContent = qty;
+        }
+    });
 }
 
 // Animación de rebote al agregar al carrito

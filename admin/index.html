@@ -37,7 +37,7 @@ html,body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-
 @keyframes spLoad{from{width:0}to{width:100%}}
 
 /* ── LOCK ── */
-#lock{position:fixed;inset:0;background:var(--bg);z-index:998;display:none;align-items:center;justify-content:center;padding:20px;}
+#lock{position:fixed;inset:0;background:var(--bg);z-index:998;display:none;align-items:center;justify-content:center;padding:20px;overflow:hidden;}
 .lock-card{background:var(--s1);border:1px solid var(--bd);border-radius:24px;padding:42px 32px;max-width:380px;width:100%;text-align:center;}
 .lock-icon{font-size:3em;margin-bottom:16px;}
 .lock-title{font-size:1.4em;font-weight:800;margin-bottom:8px;}
@@ -45,10 +45,37 @@ html,body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-
 .lock-btn{width:100%;padding:15px;background:var(--accent);color:#fff;border:none;border-radius:var(--r);font-family:inherit;font-size:1em;font-weight:700;cursor:pointer;box-shadow:0 4px 20px var(--ag);transition:transform .15s,box-shadow .15s;}
 .lock-btn:hover{transform:translateY(-2px);box-shadow:0 6px 28px var(--ag);}
 .lock-hint{margin-top:12px;font-size:0.78em;color:var(--t3);}
+.lock-floats{position:absolute;inset:0;pointer-events:none;}
+.lf{position:absolute;opacity:.06;animation:lfFloat 8s ease-in-out infinite;user-select:none;}
+.lf1{top:8%;left:6%;font-size:4em;animation-delay:0s;}
+.lf2{top:18%;right:8%;font-size:3em;animation-delay:2s;}
+.lf3{bottom:22%;left:12%;font-size:2.8em;animation-delay:4s;}
+.lf4{bottom:12%;right:6%;font-size:3.5em;animation-delay:1s;}
+@keyframes lfFloat{0%,100%{transform:translateY(0) rotate(-8deg);}50%{transform:translateY(-20px) rotate(8deg);}}
+.live-clock{font-size:.76em;font-weight:700;color:var(--t2);font-variant-numeric:tabular-nums;letter-spacing:.5px;min-width:62px;text-align:right;}
 
 /* ── DEMO BANNER ── */
-#dbanner{flex-shrink:0;background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 16px;height:38px;font-size:0.8em;font-weight:600;letter-spacing:.2px;}
-#dbanner a{color:#fff;font-weight:800;text-decoration:underline;white-space:nowrap;}
+#dbanner {
+  flex-shrink: 0;
+  background: var(--accent);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 10px 16px;
+  font-size: 0.8em;
+  font-weight: 600;
+  letter-spacing: .2px;
+  text-align: center;
+  line-height: 1.4;
+}
+#dbanner a {
+  color: #fff;
+  font-weight: 800;
+  text-decoration: underline;
+}
 
 /* ── APP LAYOUT ── */
 #app{flex:1;min-height:0;display:none;overflow:hidden;}
@@ -221,16 +248,31 @@ html,body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-
 .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
 
 /* ── RESPONSIVE ── */
+/* ── DESKTOP (sidebar visible) ── */
+@media(min-width:769px){
+  .sec{padding:22px 26px;}
+  .kpi-grid{gap:14px;}
+  .kpi-val{font-size:1.7em;}
+}
+/* 4 columnas de KPIs a partir de 960px (laptop normal 1024px ya las muestra) */
+@media(min-width:960px){
+  .kpi-grid{grid-template-columns:repeat(4,1fr);}
+}
+/* ── MOBILE (sin sidebar, bottom nav) ── */
 @media(max-width:768px){
   .sidebar{display:none;}
   .hamburger{display:block;}
   .bnav{display:block;}
-  .kpi-grid{grid-template-columns:repeat(2,1fr);}
-  .sec{padding:14px;}
+  .kpi-grid{grid-template-columns:repeat(2,1fr);gap:10px;}
+  .kpi-val{font-size:1.4em;}
+  .kpi-card{padding:13px;}
+  .sec{padding:13px;}
   .live-wrap .live-txt{display:none;}
+  .topbar{padding:0 12px;}
 }
-@media(min-width:1100px){
-  .kpi-grid{grid-template-columns:repeat(4,1fr);}
+/* Ocultar reloj en pantallas muy pequeñas para no saturar la topbar */
+@media(max-width:400px){
+  .live-clock{display:none;}
 }
 </style>
 </head>
@@ -245,6 +287,12 @@ html,body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-
 
 <!-- LOCK SCREEN -->
 <div id="lock">
+  <div class="lock-floats" aria-hidden="true">
+    <span class="lf lf1">🍔</span>
+    <span class="lf lf2">🍕</span>
+    <span class="lf lf3">🍟</span>
+    <span class="lf lf4">🍺</span>
+  </div>
   <div class="lock-card">
     <div class="lock-icon">🔐</div>
     <h1 class="lock-title">Panel de Control</h1>
@@ -296,6 +344,7 @@ html,body{height:100dvh;overflow:hidden;display:flex;flex-direction:column;font-
         <span class="tb-title" id="tb-title">📊 Dashboard</span>
       </div>
       <div class="tb-right">
+        <span class="live-clock" id="live-clock"></span>
         <div class="live-wrap">
           <span class="live-dot"></span>
           <span class="live-txt">EN VIVO</span>
@@ -527,6 +576,7 @@ function iniciarPanel() {
     renderCarta();
     renderPedidos();
     setGreeting();
+    startClock();
 }
 
 // ── NAVEGACIÓN ──────────────────────────────────────────────
@@ -746,6 +796,22 @@ function toastMsg(msg) {
 }
 
 window.toastMsg = toastMsg;
+
+// ── RELOJ EN VIVO ────────────────────────────────────────────
+
+function startClock() {
+    const el = $('live-clock');
+    if (!el) return;
+    const tick = () => {
+        const now = new Date();
+        const h = String(now.getHours()).padStart(2, '0');
+        const m = String(now.getMinutes()).padStart(2, '0');
+        const s = String(now.getSeconds()).padStart(2, '0');
+        el.textContent = `${h}:${m}:${s}`;
+    };
+    tick();
+    setInterval(tick, 1000);
+}
 </script>
 </body>
 </html>

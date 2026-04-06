@@ -34,6 +34,24 @@
         </button>
     </header>
 
+    <!-- HERO SECTION -->
+    <section class="hero" id="hero">
+        <div class="hero-inner container">
+            <span class="hero-eyebrow">🔥 Demo en vivo · Fast Food Premium</span>
+            <h1 class="hero-title">El sabor<br><span class="hero-em">que no para</span></h1>
+            <p class="hero-sub">Pedí directo por WhatsApp.<br>Sin apps. Sin esperas. En segundos.</p>
+            <button class="hero-btn" onclick="document.querySelector('.filters-nav').scrollIntoView({behavior:'smooth'})">
+                🍔&nbsp; Ver el menú
+            </button>
+        </div>
+        <div class="hero-floats" aria-hidden="true">
+            <span class="hf hf1">🍔</span>
+            <span class="hf hf2">🍕</span>
+            <span class="hf hf3">🍟</span>
+            <span class="hf hf4">🍺</span>
+        </div>
+    </section>
+
     <!-- FILTROS DE CATEGORÍAS -->
     <nav id="filtros" class="filters-nav" aria-label="Filtrar por categoría">
         <div class="filters-scroll">
@@ -114,6 +132,12 @@
             localStorage.setItem('admin_token', 'DEMO_MODE');
             window.location.href = 'admin/index.html';
         }
+
+        // Sombra en header al hacer scroll
+        window.addEventListener('scroll', () => {
+            document.querySelector('.site-header')
+                .classList.toggle('scrolled', window.scrollY > 4);
+        }, { passive: true });
     </script>
 </body>
 </html>

@@ -97,6 +97,11 @@ body {
     display: flex;
     align-items: center;
     padding: 0 20px;
+    transition: box-shadow 0.3s ease;
+}
+
+.site-header.scrolled {
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.55);
 }
 
 .header-brand {
@@ -768,3 +773,227 @@ body {
     padding: 40px 20px;
     font-size: 0.95em;
 }
+
+/* ── HERO SECTION ────────────────────────────────────────────── */
+
+.hero {
+    position: relative;
+    padding: 54px 0 46px;
+    background: linear-gradient(158deg, #1f0900 0%, #161010 45%, #121212 100%);
+    overflow: hidden;
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-inner {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255, 69, 0, 0.12);
+    border: 1px solid rgba(255, 69, 0, 0.32);
+    color: var(--accent);
+    font-size: 0.75em;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 22px;
+}
+
+.hero-title {
+    font-size: clamp(2.6em, 9vw, 4.2em);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -2px;
+    color: var(--text);
+    margin: 0 0 18px;
+}
+
+.hero-em {
+    background: linear-gradient(135deg, #FF4500 30%, #FF8C00);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.hero-sub {
+    font-size: 1em;
+    color: var(--text-muted);
+    line-height: 1.7;
+    margin: 0 auto 30px;
+    max-width: 300px;
+}
+
+.hero-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    color: #fff;
+    border: none;
+    padding: 15px 34px;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1em;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 6px 28px var(--accent-glow);
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: -0.2px;
+}
+
+.hero-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 38px var(--accent-glow);
+}
+
+.hero-btn:active {
+    transform: scale(0.97);
+}
+
+.hero-floats {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.hf {
+    position: absolute;
+    opacity: 0.07;
+    animation: hfFloat 7s ease-in-out infinite;
+    user-select: none;
+}
+
+.hf1 { top: 8%; left: 4%; font-size: 3.5em; animation-delay: 0s; }
+.hf2 { top: 12%; right: 6%; font-size: 2.8em; animation-delay: 1.8s; }
+.hf3 { bottom: 18%; left: 10%; font-size: 2.4em; animation-delay: 3.5s; }
+.hf4 { bottom: 8%; right: 4%; font-size: 2em; animation-delay: 5s; }
+
+@keyframes hfFloat {
+    0%, 100% { transform: translateY(0) rotate(-6deg) scale(1); }
+    50%       { transform: translateY(-20px) rotate(6deg) scale(1.05); }
+}
+
+/* Hero en móvil: más compacto */
+@media (max-width: 480px) {
+    .hero { padding: 36px 0 30px; }
+    .hero-sub { font-size: 0.9em; }
+}
+
+/* Hero en desktop: más espacioso */
+@media (min-width: 900px) {
+    .hero { padding: 72px 0 62px; }
+    .hero-title { letter-spacing: -3px; }
+    .hero-sub { font-size: 1.1em; max-width: 360px; }
+}
+
+/* Carrito flotante: asegurarse que no tapa contenido en iOS */
+@media (max-width: 768px) {
+    .cart-float {
+        bottom: 20px;
+        left: 16px;
+        right: 16px;
+        width: auto;
+        transform: none;
+        min-width: unset;
+    }
+    .cart-float:hover  { transform: none; }
+    .cart-float:active { transform: scale(0.97); }
+    @keyframes cartBump {
+        0%   { transform: scale(1); }
+        40%  { transform: scale(1.08); }
+        70%  { transform: scale(0.97); }
+        100% { transform: scale(1); }
+    }
+}
+
+/* ── BADGE EN TARJETA ────────────────────────────────────────── */
+
+.card-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--accent);
+    color: #fff;
+    font-size: 0.69em;
+    font-weight: 800;
+    padding: 4px 11px;
+    border-radius: 20px;
+    letter-spacing: 0.2px;
+    box-shadow: 0 2px 10px rgba(255, 69, 0, 0.48);
+    z-index: 1;
+    white-space: nowrap;
+}
+
+.card-badge.badge-green {
+    background: #00C896;
+    box-shadow: 0 2px 10px rgba(0, 200, 150, 0.38);
+}
+
+.card-badge.badge-blue {
+    background: #4B8BF5;
+    box-shadow: 0 2px 10px rgba(75, 139, 245, 0.38);
+}
+
+/* ── STEPPER DE CANTIDAD EN TARJETA ──────────────────────────── */
+
+.card-qty-ctrl {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: var(--surface-3);
+    border-radius: 25px;
+    padding: 4px 6px;
+    animation: qtyAppear 0.28s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes qtyAppear {
+    from { transform: scale(0.75); opacity: 0; }
+    to   { transform: scale(1);    opacity: 1; }
+}
+
+.card-qty-btn {
+    background: var(--surface-2);
+    border: none;
+    color: var(--text);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    font-size: 1.1em;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.15s, transform 0.1s;
+    font-family: inherit;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.card-qty-btn:hover { background: var(--accent); color: #fff; }
+.card-qty-btn:active { transform: scale(0.82); }
+
+.card-qty-num {
+    min-width: 20px;
+    text-align: center;
+    font-weight: 800;
+    font-size: 0.95em;
+    color: var(--text);
+}
+
+/* ── ANIMACIÓN DE ENTRADA ESCALONADA ─────────────────────────── */
+
+@keyframes cardEnter {
+    from { opacity: 0; transform: translateY(22px) scale(0.97); }
+    to   { opacity: 1; transform: translateY(0)    scale(1);    }
+}
+
+.card { animation: cardEnter 0.45s ease both; }

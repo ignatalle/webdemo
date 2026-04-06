@@ -75,13 +75,14 @@ function _inyectarEstilosModal() {
             -webkit-backdrop-filter: blur(5px);
         }
         ._demo-card {
-            background: #ffffff;
+            background: #1C1C1E;
+            border: 1px solid rgba(255,255,255,0.08);
             border-radius: 22px;
             padding: 38px 32px 28px;
             max-width: 430px;
             width: 100%;
             text-align: center;
-            box-shadow: 0 24px 70px rgba(0,0,0,0.35);
+            box-shadow: 0 24px 70px rgba(0,0,0,0.75);
             animation: _demoIn 0.32s cubic-bezier(0.34,1.56,0.64,1);
         }
         @keyframes _demoIn {
@@ -92,14 +93,14 @@ function _inyectarEstilosModal() {
         ._demo-title {
             font-size: 1.18em;
             font-weight: 800;
-            color: #111;
+            color: #F1F1F1;
             margin: 0 0 10px;
             line-height: 1.3;
             font-family: -apple-system, 'Inter', sans-serif;
         }
         ._demo-desc {
             font-size: 0.95em;
-            color: #555;
+            color: #999;
             line-height: 1.65;
             margin: 0 0 26px;
             font-family: -apple-system, 'Inter', sans-serif;
@@ -132,14 +133,14 @@ function _inyectarEstilosModal() {
             margin-top: 14px;
             background: none;
             border: none;
-            color: #aaa;
+            color: #555;
             font-size: 0.83em;
             cursor: pointer;
             padding: 6px;
             font-family: -apple-system, 'Inter', sans-serif;
             transition: color 0.2s;
         }
-        ._demo-close:hover { color: #555; }
+        ._demo-close:hover { color: #888; }
     `;
     document.head.appendChild(s);
 }
