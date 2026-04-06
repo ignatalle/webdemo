@@ -1,0 +1,24 @@
+{
+  "name": "CG-PANIFICACIONES",
+  "short_name": "CG Panificaciones",
+  "description": "Catálogo de productos - Sabor artesanal en cada bocado",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#E8B4B8",
+  "theme_color": "#5D4037",
+  "icons": [
+    {
+      "src": "assets/logo.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/logo.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
