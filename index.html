@@ -8,6 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="apple-mobile-web-app-title" content="Demo Food">
+    <link rel="manifest" href="manifest.json">
     <link rel="stylesheet" href="css/styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,10 +16,21 @@
 </head>
 <body>
 
-    <!-- BANNER MODO DEMO -->
-    <a href="https://wa.me/5493804561541" target="_blank" rel="noopener" class="demo-banner" aria-label="Contactar a CR Digital">
-        💡 Estás viendo una versión de demostración. ¿Querés este sistema para tu local? <strong>Hacé clic acá para contactarnos.</strong>
-    </a>
+    <!-- BARRA DE CONVERSIÓN SUPERIOR -->
+    <div class="demo-strip">
+        <div class="demo-strip-inner">
+            <div class="ds-brand">💡 <strong>Demo CR Digital</strong></div>
+            <div class="ds-pills">
+                <span>✓ Sin comisiones</span>
+                <span>✓ Pago único</span>
+                <span>✓ En vivo en 48hs</span>
+            </div>
+            <a href="https://wa.me/5493804561541?text=Hola%20CR%20Digital!%20%F0%9F%91%8B%20Vi%20la%20demo%20y%20me%20interesa%20el%20sistema%20para%20mi%20negocio.%20%C2%BFC%C3%B3mo%20funciona%20y%20cu%C3%A1nto%20sale%3F"
+               target="_blank" rel="noopener" class="ds-cta">
+                Quiero el mío →
+            </a>
+        </div>
+    </div>
 
     <!-- HEADER FIJO -->
     <header class="site-header">
@@ -52,6 +64,22 @@
         </div>
     </section>
 
+    <!-- SOCIAL PROOF STRIP -->
+    <div class="social-proof-strip" aria-label="Tipos de negocio compatibles">
+        <div class="sp-container">
+            <span class="sp-label">Ideal para</span>
+            <div class="sp-tags">
+                <span>🍔 Hamburgueserías</span>
+                <span>🍕 Pizzerías</span>
+                <span>🥐 Panaderías</span>
+                <span>☕ Cafés</span>
+                <span>🍣 Restaurantes</span>
+                <span>🥗 Viandas</span>
+                <span>🍦 Heladerías</span>
+            </div>
+        </div>
+    </div>
+
     <!-- FILTROS DE CATEGORÍAS -->
     <nav id="filtros" class="filters-nav" aria-label="Filtrar por categoría">
         <div class="filters-scroll">
@@ -70,6 +98,140 @@
             </div>
         </div>
     </main>
+
+    <!-- FEATURES: ¿POR QUÉ CR DIGITAL? -->
+    <section class="features-section">
+        <div class="container">
+            <div class="sec-head">
+                <p class="sec-eyebrow">¿Por qué CR Digital?</p>
+                <h2 class="sec-title">La alternativa inteligente<br>a las apps de delivery</h2>
+            </div>
+            <div class="features-grid">
+                <div class="feat-card">
+                    <div class="feat-icon">🚫</div>
+                    <h3 class="feat-title">Sin comisiones</h3>
+                    <p class="feat-desc">PedidosYa y Rappi cobran hasta 35% por pedido. Con tu catálogo propio, te quedás con el 100% de cada venta.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">💰</div>
+                    <h3 class="feat-title">Pago único</h3>
+                    <p class="feat-desc">Sin mensualidades ni sorpresas. Pagás una sola vez y el sistema es tuyo para siempre.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">⚡</div>
+                    <h3 class="feat-title">En vivo en 48hs</h3>
+                    <p class="feat-desc">Lo configuramos nosotros. Vos solo empezás a recibir pedidos. Sin conocimientos técnicos.</p>
+                </div>
+                <div class="feat-card">
+                    <div class="feat-icon">📊</div>
+                    <h3 class="feat-title">Panel de control</h3>
+                    <p class="feat-desc">Gestioná tu carta, pedidos y ventas desde el celular. Dashboard con métricas en tiempo real.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CÓMO FUNCIONA -->
+    <section class="how-section">
+        <div class="container">
+            <div class="sec-head">
+                <p class="sec-eyebrow">Simple y rápido</p>
+                <h2 class="sec-title">¿Cómo funciona?</h2>
+            </div>
+            <div class="steps-row">
+                <div class="step">
+                    <div class="step-num">1</div>
+                    <div class="step-body">
+                        <div class="step-icon">🔗</div>
+                        <h3 class="step-title">Tu cliente entra al catálogo</h3>
+                        <p class="step-desc">Compartís el link por Instagram, WhatsApp o con un QR en tu local. Sin descargar nada.</p>
+                    </div>
+                </div>
+                <div class="step-arrow" aria-hidden="true">→</div>
+                <div class="step">
+                    <div class="step-num">2</div>
+                    <div class="step-body">
+                        <div class="step-icon">🛒</div>
+                        <h3 class="step-title">Elige y arma su pedido</h3>
+                        <p class="step-desc">Navega el menú, agrega productos y ve el total en tiempo real. Rápido e intuitivo.</p>
+                    </div>
+                </div>
+                <div class="step-arrow" aria-hidden="true">→</div>
+                <div class="step">
+                    <div class="step-num">3</div>
+                    <div class="step-body">
+                        <div class="step-icon">📲</div>
+                        <h3 class="step-title">Te lo envía por WhatsApp</h3>
+                        <p class="step-desc">Recibís el pedido completo y detallado en tu celular. En segundos, sin intermediarios.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIOS -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="sec-head">
+                <p class="sec-eyebrow">Lo dicen nuestros clientes</p>
+                <h2 class="sec-title">Negocios que ya lo usan</h2>
+            </div>
+            <div class="testi-grid">
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-quote">"Empezamos a recibir pedidos el mismo día que lo activamos. Mis clientes me preguntan qué app es. No pueden creer que sea por WhatsApp."</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar" style="background:linear-gradient(135deg,#FF4500,#FF8C00)">M</div>
+                        <div>
+                            <div class="testi-name">María C.</div>
+                            <div class="testi-biz">La Doble Burguer · Córdoba</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-quote">"Dejamos PedidosYa y recuperamos el 35% de comisión en cada pedido. En un mes amortizamos el sistema completo. No tiene comparación."</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar" style="background:linear-gradient(135deg,#4B8BF5,#6C63FF)">R</div>
+                        <div>
+                            <div class="testi-name">Rodrigo M.</div>
+                            <div class="testi-biz">Pizza Express · Rosario</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testi-card">
+                    <div class="testi-stars">⭐⭐⭐⭐⭐</div>
+                    <p class="testi-quote">"Actualizo los productos y precios yo sola desde el celular. Antes dependía de alguien para cambiar algo, ahora lo hago en un minuto."</p>
+                    <div class="testi-author">
+                        <div class="testi-avatar" style="background:linear-gradient(135deg,#00C896,#128C7E)">C</div>
+                        <div>
+                            <div class="testi-name">Claudia V.</div>
+                            <div class="testi-biz">Pan Casero · Buenos Aires</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA DE CONVERSIÓN -->
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-card">
+                <div class="cta-icon">🚀</div>
+                <h2 class="cta-title">¿Querés este sistema para tu local?</h2>
+                <p class="cta-desc">Catálogo web · Panel admin · Pedidos por WhatsApp<br>Sin apps, sin comisiones, 100% tuyo.</p>
+                <a href="https://wa.me/5493804561541?text=Hola%20CR%20Digital!%20%F0%9F%91%8B%20Estuve%20viendo%20la%20demo%20del%20cat%C3%A1logo%20y%20me%20interesa%20implementarlo%20en%20mi%20negocio.%20%C2%BFCu%C3%A1nto%20sale%20y%20c%C3%B3mo%20funciona%3F"
+                   target="_blank" rel="noopener" class="cta-btn">
+                    <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Quiero mi sistema
+                </a>
+                <p class="cta-hint">Sin registro · Sin tarjeta · Respuesta en minutos</p>
+            </div>
+        </div>
+    </section>
 
     <!-- BOTÓN FLOTANTE DEL CARRITO -->
     <button id="cart-btn" class="cart-float cart-empty" aria-label="Ver carrito">
@@ -125,6 +287,20 @@
         </a>
     </footer>
 
+    <!-- NUDGE DE CONVERSIÓN (aparece a los 35s, una vez por sesión) -->
+    <div id="nudge-bar" class="nudge-bar" role="complementary" aria-label="Propuesta de CR Digital">
+        <div class="nudge-content">
+            <span class="nudge-emoji">🔥</span>
+            <div class="nudge-text">
+                <strong>¿Te gustó la demo?</strong>
+                <span>Implementalo en tu local hoy mismo</span>
+            </div>
+        </div>
+        <a href="https://wa.me/5493804561541?text=Hola%20CR%20Digital!%20%F0%9F%91%8B%20Estuve%20explorando%20la%20demo%20y%20me%20interesa%20el%20sistema.%20%C2%BFMe%20cont%C3%A1s%20m%C3%A1s%3F"
+           target="_blank" rel="noopener" class="nudge-btn">Quiero saber más</a>
+        <button class="nudge-close" onclick="cerrarNudge()" aria-label="Cerrar">✕</button>
+    </div>
+
     <script src="js/config.js"></script>
     <script src="js/catalogo.js"></script>
     <script>
@@ -138,6 +314,21 @@
             document.querySelector('.site-header')
                 .classList.toggle('scrolled', window.scrollY > 4);
         }, { passive: true });
+
+        // Nudge de conversión: aparece una vez por sesión después de 35s
+        (function() {
+            if (sessionStorage.getItem('nudge_shown')) return;
+            setTimeout(function() {
+                const nudge = document.getElementById('nudge-bar');
+                if (nudge) nudge.classList.add('show');
+                sessionStorage.setItem('nudge_shown', '1');
+            }, 35000);
+        })();
+
+        window.cerrarNudge = function() {
+            const nudge = document.getElementById('nudge-bar');
+            if (nudge) nudge.classList.remove('show');
+        };
     </script>
 </body>
 </html>
