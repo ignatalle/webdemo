@@ -1,12 +1,12 @@
 {
-  "name": "CG-PANIFICACIONES",
-  "short_name": "CG Panificaciones",
-  "description": "Catálogo de productos - Sabor artesanal en cada bocado",
+  "name": "Demo Store · Food",
+  "short_name": "Demo Food",
+  "description": "Sistema de pedidos por WhatsApp para tu local de comida — CR Digital",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#E8B4B8",
-  "theme_color": "#5D4037",
+  "background_color": "#121212",
+  "theme_color": "#FF4500",
   "icons": [
     {
       "src": "assets/logo.png",

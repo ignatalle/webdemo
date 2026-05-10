@@ -1,6 +1,7 @@
 /**
- * BACKEND CG-PANIFICACIONES
+ * BACKEND CR DIGITAL — Sistema de Catálogo + Admin
  * Maneja Productos, Ventas, Login y AI
+ * Configurar nombre del negocio en la hoja "Config" (clave: nombre_negocio)
  */
 
 const SHEET_ID = SpreadsheetApp.getActiveSpreadsheet().getId();
@@ -314,7 +315,7 @@ function responseJSON(data) {
 // URL correcta para mostrar imágenes en <img>: thumbnail (Google actualizó las políticas en 2024)
 function subirImagenADrive(base64Data, fileName) {
   try {
-    const folderName = "Fotos CG-Panificaciones";
+    const folderName = "Fotos " + (getConfig().nombre_negocio || "CR Digital");
     const folders = DriveApp.getFoldersByName(folderName);
     let folder;
     if (folders.hasNext()) {
