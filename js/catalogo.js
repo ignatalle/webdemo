@@ -281,7 +281,27 @@ function enviarPedido() {
         return;
     }
 
-    const mensaje = '¡Hola CR Digital! 👋 Estuve probando la demo del catálogo web y me pareció increíble. Me interesa implementarlo para mi negocio. ¿Me pasás más info?';
+    let total = 0;
+    const lineas = ids.map(id => {
+        const p = PRODUCTOS_DEMO.find(item => item.id === id);
+        if (!p) return '';
+        const q = carrito[id];
+        const subtotal = p.precio * q;
+        total += subtotal;
+        return `  • ${p.nombre} ×${q}   →   ${formatPrecio(subtotal)}`;
+    }).filter(Boolean);
+
+    const mensaje = [
+        '🛒 *Nuevo pedido — Demo Store*',
+        '',
+        ...lineas,
+        '',
+        `💰 *Total: ${formatPrecio(total)}*`,
+        '',
+        '──────────────────────',
+        '💡 _Este pedido fue generado por la demo de CR Digital._',
+        '¿Querés este sistema para tu negocio? ¡Escribime!'
+    ].join('\n');
 
     const url = `https://wa.me/5493804561541?text=${encodeURIComponent(mensaje)}`;
     window.open(url, '_blank');
